@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NNPTUD - Ngày 2 | Bài tập JavaScript Product</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #f0f4f8, #d9e2ec); 
+            font-family: 'Segoe UI', sans-serif; 
+            padding: 40px 20px; 
+            min-height: 100vh;
+        }
+        .card { 
+            max-width: 900px; 
+            margin: auto; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+            border-radius: 12px; 
+            overflow: hidden; 
+        }
+        .card-header { 
+            background: linear-gradient(90deg, #667eea, #764ba2); 
+            color: white; 
+            text-align: center; 
+            padding: 30px; 
+        }
+        pre.output { 
+            background: #1e1e1e; 
+            color: #0f0; 
+            padding: 20px; 
+            border-radius: 8px; 
+            font-family: 'Courier New', monospace; 
+            white-space: pre-wrap; 
+            overflow-x: auto; 
+            font-size: 0.95rem; 
+            margin: 1rem 0;
+        }
+        .section-title { color: #667eea; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>NNPTUD - Ngày 2</h2>
+            <p>Bài tập JavaScript: Constructor & Array Methods với Product</p>
+        </div>
+
+        <div class="card-body p-5">
+            <h4>Thông tin sinh viên</h4>
+            <ul class="list-unstyled">
+                <li><strong>Họ và tên:</strong> Nguyễn Thành Đan</li>
+                <li><strong>MSSV:</strong> 2280618661</li>
+            </ul>
+
+            <h4 class="mt-5 section-title">Mô tả bài tập</h4>
+            <p>Thực hiện 10 câu hỏi về mảng sản phẩm sử dụng constructor function và các phương thức mảng (map, filter, some, every, reduce, for...of, for...in).</p>
+
+            <h4 class="mt-5 section-title">Kết quả thực hiện 10 câu (chạy trực tiếp)</h4>
+            <pre class="output" id="output">Đang tải kết quả...</pre>
+
+            <h4 class="mt-5 section-title">Link code</h4>
+            <ul>
+                <li><a href="products.js" target="_blank">sanpham.js</a> (file code chính)</li>
+                <li><a href="https://github.com/Danxpo/NNPTUD_Ngay2" target="_blank">Repo GitHub</a></li>
+            </ul>
+
+            <div class="text-center mt-5">
+                <a href="https://github.com/Danxpo/NNPTUD_Ngay2" class="btn btn-primary btn-lg">Xem repo đầy đủ</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script chạy code JS và in kết quả ra trang -->
+    <script>
+        // Copy toàn bộ code từ sanpham.js vào đây để chạy trực tiếp
+        function Product(id, name, price, quantity, category, isAvailable) {
+            this.id = id;
+            this.name = name;
+            this.price = price;
+            this.quantity = quantity;
+            this.category = category;
+            this.isAvailable = isAvailable;
+        }
+
+        const products = [
+            new Product(1, "iPhone 15 Pro", 30000000, 10, "Điện thoại", true),
+            new Product(2, "Samsung Galaxy S24", 28000000, 0, "Điện thoại", true),
+            new Product(3, "MacBook Air M2", 32000000, 5, "Laptop", true),
+            new Product(4, "Tai nghe Sony WH-1000XM5", 8500000, 15, "Phụ kiện", true),
+            new Product(5, "Ốp lưng iPhone", 500000, 50, "Phụ kiện", false),
+            new Product(6, "Chuột Logitech MX Master 3", 2500000, 8, "Phụ kiện", true),
+            new Product(7, "Dell XPS 13", 45000000, 3, "Laptop", true)
+        ];
+
+        // Thu thập kết quả từ tất cả 10 câu
+        let output = "";
+
+        // Câu 3
+        const nameAndPrice = products.map(p => ({ name: p.name, price: p.price }));
+        output += "Câu 3 - Mảng name & price:\n" + JSON.stringify(nameAndPrice, null, 2) + "\n\n";
+
+        // Câu 4
+        const conHang = products.filter(p => p.quantity > 0);
+        output += "Câu 4 - Sản phẩm còn hàng:\n" + JSON.stringify(conHang.map(p => p.name), null, 2) + "\n\n";
+
+        // Câu 5
+        output += "Câu 5 - Có sản phẩm giá > 30 triệu không? " + products.some(p => p.price > 30000000) + "\n\n";
+
+        // Câu 6
+        output += "Câu 6 - Tất cả phụ kiện đang bán? " + 
+                  products.filter(p => p.category === "Phụ kiện").every(p => p.isAvailable) + "\n\n";
+
+        // Câu 7
+        const tongGiaTriKho = products.reduce((sum, p) => sum + p.price * p.quantity, 0);
+        output += "Câu 7 - Tổng giá trị kho: " + tongGiaTriKho.toLocaleString('vi-VN') + " VNĐ\n\n";
+
+        // Câu 8
+        output += "Câu 8 - Duyệt for...of:\n";
+        for (const p of products) {
+            output += `${p.name} - ${p.category} - ${p.isAvailable ? "Đang bán" : "Ngừng bán"}\n`;
+        }
+        output += "\n";
+
+        // Câu 9
+        output += "Câu 9 - Thuộc tính sản phẩm đầu tiên:\n";
+        const first = products[0];
+        for (const key in first) {
+            output += `${key}: ${first[key]}\n`;
+        }
+        output += "\n";
+
+        // Câu 10
+        const tenDangBanConHang = products
+            .filter(p => p.isAvailable && p.quantity > 0)
+            .map(p => p.name);
+        output += "Câu 10 - Sản phẩm đang bán và còn hàng:\n" + tenDangBanConHang.join(", ") + "\n";
+
+        // In toàn bộ kết quả ra trang
+        document.getElementById("output").textContent = output;
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
